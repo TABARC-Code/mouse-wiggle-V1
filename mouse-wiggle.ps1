@@ -1,0 +1,10 @@
+Add-Type -AssemblyName System.Windows.Forms
+Add-Type -AssemblyName System.Drawing
+
+while ($true) {
+    $pos = [System.Windows.Forms.Cursor]::Position
+    [System.Windows.Forms.Cursor]::Position = New-Object System.Drawing.Point($pos.X + 1, $pos.Y)
+    Start-Sleep -Milliseconds 200
+    [System.Windows.Forms.Cursor]::Position = $pos
+    Start-Sleep -Seconds 30
+}
